@@ -1,0 +1,54 @@
+# Gooodies 跨區順暢看 Clash / Stash 覆寫設定 (cn)
+# 請匯入「覆寫 (Override)」使用，會自動建立 Gooodies-TW 群組並置頂分流規則
+prepend-proxy-groups:
+  - name: Gooodies-TW
+    type: select
+    include-all: true
+    filter: "(?i)台|tw|taiwan|🇹🇼|hinet|新北|台北|彰化"
+    proxies:
+      - DIRECT
+prepend-rules:
+  - DOMAIN-SUFFIX,gooodies.bid,Gooodies-TW
+  - DOMAIN-SUFFIX,challenges.cloudflare.com,Gooodies-TW
+  - DOMAIN-SUFFIX,cdn.hinet.net,Gooodies-TW
+  - DOMAIN-SUFFIX,ofiii.com,Gooodies-TW
+  - DOMAIN-SUFFIX,litv.tv,Gooodies-TW
+  - DOMAIN-SUFFIX,ptsplus.tv,Gooodies-TW
+  - DOMAIN-SUFFIX,eltaott.tv,Gooodies-TW
+  - DOMAIN-SUFFIX,myvideo.net.tw,Gooodies-TW
+  - DOMAIN-SUFFIX,hop.com.tw,Gooodies-TW
+  - DOMAIN,fa0c43a43680425aa5f8bd53044e0e94.mediatailor.ap-southeast-1.amazonaws.com,Gooodies-TW
+  - DOMAIN,ofissaifreepc.akamaized.net,Gooodies-TW
+  - DOMAIN,kbro-cds.akamaized.net,Gooodies-TW
+  - DOMAIN,live-1-twm.akamaized.net,Gooodies-TW
+  - DOMAIN,tv.fltvshow.com.tw,Gooodies-TW
+  - DOMAIN,www.dalitv.com.tw,Gooodies-TW
+  - DOMAIN,5cac63a7bf69d.streamlock.net,Gooodies-TW
+  - DOMAIN-SUFFIX,googlevideo.com,Gooodies-TW
+  - DOMAIN-SUFFIX,youtube.com,Gooodies-TW
+  - DOMAIN-SUFFIX,youtu.be,Gooodies-TW
+  - DOMAIN-SUFFIX,ytimg.com,Gooodies-TW
+  - DOMAIN-SUFFIX,ggpht.com,Gooodies-TW
+  - DOMAIN-SUFFIX,googleusercontent.com,Gooodies-TW
+  - DOMAIN-SUFFIX,skycdp.com,Gooodies-TW
+  - DOMAIN-SUFFIX,amagi.tv,Gooodies-TW
+  - DOMAIN-SUFFIX,cbsnews.com,Gooodies-TW
+  - DOMAIN-SUFFIX,fast.nbcuni.com,Gooodies-TW
+  - DOMAIN-SUFFIX,thehlive.com,Gooodies-TW
+  - DOMAIN-SUFFIX,ftven.fr,Gooodies-TW
+  - DOMAIN-SUFFIX,franceinfo.fr,Gooodies-TW
+  - DOMAIN-SUFFIX,sky.com,Gooodies-TW
+  - DOMAIN-SUFFIX,tvb.com,Gooodies-TW
+  - DOMAIN-SUFFIX,i9.ee,Gooodies-TW
+  - DOMAIN,prd-vcache.edge-global.akamai.tvb.com,Gooodies-TW
+  - DOMAIN,vs-hls-push-ww-live.akamaized.net,Gooodies-TW
+  - DOMAIN,66e4bbba.wurl.com,Gooodies-TW
+  - DOMAIN,d2e1asnsl7br7b.cloudfront.net,Gooodies-TW
+  - DOMAIN,n24-cdn-live-ybc.ntv.co.jp,Gooodies-TW
+  - DOMAIN,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com,Gooodies-TW
+  - DOMAIN,freqsyndlin.redbull.com,Gooodies-TW
+  - DOMAIN-SUFFIX,cctv.cn,DIRECT
+  - DOMAIN-SUFFIX,cctv.com,DIRECT
+  - DOMAIN-SUFFIX,cntv.cn,DIRECT
+  - DOMAIN-SUFFIX,citvc.com,DIRECT
+  - DOMAIN-SUFFIX,yangshipin.cn,DIRECT
