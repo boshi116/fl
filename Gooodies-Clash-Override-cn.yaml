@@ -1,54 +1,52 @@
-# Gooodies 跨區順暢看 Clash / Stash 覆寫設定 (cn)
-# 請匯入「覆寫 (Override)」使用，會自動建立 Gooodies-TW 群組並置頂分流規則
-prepend-proxy-groups:
-  - name: Gooodies-TW
-    type: select
-    include-all: true
-    filter: "(?i)台|tw|taiwan|🇹🇼|hinet|新北|台北|彰化"
-    proxies:
-      - DIRECT
-prepend-rules:
-  - DOMAIN-SUFFIX,gooodies.bid,Gooodies-TW
-  - DOMAIN-SUFFIX,challenges.cloudflare.com,Gooodies-TW
-  - DOMAIN-SUFFIX,cdn.hinet.net,Gooodies-TW
-  - DOMAIN-SUFFIX,ofiii.com,Gooodies-TW
-  - DOMAIN-SUFFIX,litv.tv,Gooodies-TW
-  - DOMAIN-SUFFIX,ptsplus.tv,Gooodies-TW
-  - DOMAIN-SUFFIX,eltaott.tv,Gooodies-TW
-  - DOMAIN-SUFFIX,myvideo.net.tw,Gooodies-TW
-  - DOMAIN-SUFFIX,hop.com.tw,Gooodies-TW
-  - DOMAIN,fa0c43a43680425aa5f8bd53044e0e94.mediatailor.ap-southeast-1.amazonaws.com,Gooodies-TW
-  - DOMAIN,ofissaifreepc.akamaized.net,Gooodies-TW
-  - DOMAIN,kbro-cds.akamaized.net,Gooodies-TW
-  - DOMAIN,live-1-twm.akamaized.net,Gooodies-TW
-  - DOMAIN,tv.fltvshow.com.tw,Gooodies-TW
-  - DOMAIN,www.dalitv.com.tw,Gooodies-TW
-  - DOMAIN,5cac63a7bf69d.streamlock.net,Gooodies-TW
-  - DOMAIN-SUFFIX,googlevideo.com,Gooodies-TW
-  - DOMAIN-SUFFIX,youtube.com,Gooodies-TW
-  - DOMAIN-SUFFIX,youtu.be,Gooodies-TW
-  - DOMAIN-SUFFIX,ytimg.com,Gooodies-TW
-  - DOMAIN-SUFFIX,ggpht.com,Gooodies-TW
-  - DOMAIN-SUFFIX,googleusercontent.com,Gooodies-TW
-  - DOMAIN-SUFFIX,skycdp.com,Gooodies-TW
-  - DOMAIN-SUFFIX,amagi.tv,Gooodies-TW
-  - DOMAIN-SUFFIX,cbsnews.com,Gooodies-TW
-  - DOMAIN-SUFFIX,fast.nbcuni.com,Gooodies-TW
-  - DOMAIN-SUFFIX,thehlive.com,Gooodies-TW
-  - DOMAIN-SUFFIX,ftven.fr,Gooodies-TW
-  - DOMAIN-SUFFIX,franceinfo.fr,Gooodies-TW
-  - DOMAIN-SUFFIX,sky.com,Gooodies-TW
-  - DOMAIN-SUFFIX,tvb.com,Gooodies-TW
-  - DOMAIN-SUFFIX,i9.ee,Gooodies-TW
-  - DOMAIN,prd-vcache.edge-global.akamai.tvb.com,Gooodies-TW
-  - DOMAIN,vs-hls-push-ww-live.akamaized.net,Gooodies-TW
-  - DOMAIN,66e4bbba.wurl.com,Gooodies-TW
-  - DOMAIN,d2e1asnsl7br7b.cloudfront.net,Gooodies-TW
-  - DOMAIN,n24-cdn-live-ybc.ntv.co.jp,Gooodies-TW
-  - DOMAIN,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com,Gooodies-TW
-  - DOMAIN,freqsyndlin.redbull.com,Gooodies-TW
-  - DOMAIN-SUFFIX,cctv.cn,DIRECT
-  - DOMAIN-SUFFIX,cctv.com,DIRECT
-  - DOMAIN-SUFFIX,cntv.cn,DIRECT
-  - DOMAIN-SUFFIX,citvc.com,DIRECT
-  - DOMAIN-SUFFIX,yangshipin.cn,DIRECT
+# gooodies.yaml —— 单个 rule-provider 文件
+# 用法：rule-providers 里声明 type: file, behavior: classical, path: ./ruleset/gooodies.yaml
+payload:
+  # ---- 直连（必须最前，保证 cdn.gooodies.bid 不被后缀规则抢走）----
+  - DOMAIN,cdn.gooodies.bid
+  - DOMAIN-SUFFIX,cctv.cn
+  - DOMAIN-SUFFIX,cctv.com
+  - DOMAIN-SUFFIX,cntv.cn
+  - DOMAIN-SUFFIX,cntv.com
+  - DOMAIN-SUFFIX,citvc.com
+  - DOMAIN-SUFFIX,yangshipin.cn
+  # ---- Gooodies 主站 ----
+  - DOMAIN-SUFFIX,gooodies.bid
+  # ---- 台湾流媒体 ----
+  - DOMAIN-SUFFIX,cdn.hinet.net
+  - DOMAIN-SUFFIX,ofiii.com
+  - DOMAIN-SUFFIX,litv.tv
+  - DOMAIN-SUFFIX,4gtv.tv
+  - DOMAIN-SUFFIX,ptsplus.tv
+  - DOMAIN-SUFFIX,eltaott.tv
+  - DOMAIN-SUFFIX,myvideo.net.tw
+  - DOMAIN-SUFFIX,hop.com.tw
+  - DOMAIN-SUFFIX,dalitv.com.tw
+  - DOMAIN-SUFFIX,fltvshow.com.tw
+  - DOMAIN,hamivideo.hinet.net
+  - DOMAIN,fa0c43a43680425aa5f8bd53044e0e94.mediatailor.ap-southeast-1.amazonaws.com
+  - DOMAIN,ofissaifreepc.akamaized.net
+  - DOMAIN,kbro-cds.akamaized.net
+  - DOMAIN,live-1-twm.akamaized.net
+  - DOMAIN,tv.fltvshow.com.tw
+  - DOMAIN,www.dalitv.com.tw
+  - DOMAIN,5cac63a7bf69d.streamlock.net
+  # ---- 海外流媒体/新闻 ----
+  - DOMAIN-SUFFIX,skycdp.com
+  - DOMAIN-SUFFIX,amagi.tv
+  - DOMAIN-SUFFIX,cbsnews.com
+  - DOMAIN-SUFFIX,fast.nbcuni.com
+  - DOMAIN-SUFFIX,thehlive.com
+  - DOMAIN-SUFFIX,ftven.fr
+  - DOMAIN-SUFFIX,franceinfo.fr
+  - DOMAIN-SUFFIX,sky.com
+  - DOMAIN-SUFFIX,tvb.com
+  - DOMAIN-SUFFIX,i9.ee
+  - DOMAIN,prd-vcache.edge-global.akamai.tvb.com
+  - DOMAIN,vs-hls-push-ww-live.akamaized.net
+  - DOMAIN,66e4bbba.wurl.com
+  - DOMAIN,d2e1asnsl7br7b.cloudfront.net
+  - DOMAIN,n24-cdn-live-ybc.ntv.co.jp
+  - DOMAIN,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com
+  - DOMAIN,freqsyndlin.redbull.com
+  - DOMAIN,cbsn-us.cbsnstream.cbsnews.com
+  - DOMAIN,live-hls-web-aje-gcp.thehlive.com
