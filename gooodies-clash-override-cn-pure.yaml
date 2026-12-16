@@ -1,0 +1,54 @@
+# Gooodies 跨區順暢看 Clash Verge / Stash / Mihomo 覆寫設定 (我在中國 · 純淨版)
+# 免台灣節點：請在 Gooodies-Proxy 固定選單一香港／日本／新加坡／美國高速節點（勿開自動切換）
+prepend-proxy-groups:
+  - name: Gooodies-Proxy
+    type: select
+    include-all: true
+    proxies:
+      - DIRECT
+prepend-rules:
+  - DOMAIN,media.gooodies.bid,Gooodies-Proxy
+  - DOMAIN,ref.gooodies.bid,Gooodies-Proxy
+  - DOMAIN,cdn.gooodies.bid,Gooodies-Proxy
+  - DOMAIN-SUFFIX,gooodies.bid,Gooodies-Proxy
+  - DOMAIN-SUFFIX,cdn.hinet.net,Gooodies-Proxy
+  - DOMAIN-SUFFIX,ofiii.com,Gooodies-Proxy
+  - DOMAIN-SUFFIX,litv.tv,Gooodies-Proxy
+  - DOMAIN-SUFFIX,4gtv.tv,Gooodies-Proxy
+  - DOMAIN-SUFFIX,ptsplus.tv,Gooodies-Proxy
+  - DOMAIN-SUFFIX,eltaott.tv,Gooodies-Proxy
+  - DOMAIN-SUFFIX,myvideo.net.tw,Gooodies-Proxy
+  - DOMAIN-SUFFIX,hop.com.tw,Gooodies-Proxy
+  - DOMAIN-SUFFIX,dalitv.com.tw,Gooodies-Proxy
+  - DOMAIN-SUFFIX,fltvshow.com.tw,Gooodies-Proxy
+  - DOMAIN,hamivideo.hinet.net,Gooodies-Proxy
+  - DOMAIN,fa0c43a43680425aa5f8bd53044e0e94.mediatailor.ap-southeast-1.amazonaws.com,Gooodies-Proxy
+  - DOMAIN,ofissaifreepc.akamaized.net,Gooodies-Proxy
+  - DOMAIN,kbro-cds.akamaized.net,Gooodies-Proxy
+  - DOMAIN,live-1-twm.akamaized.net,Gooodies-Proxy
+  - DOMAIN,5cac63a7bf69d.streamlock.net,Gooodies-Proxy
+  - DOMAIN-SUFFIX,skycdp.com,Gooodies-Proxy
+  - DOMAIN-SUFFIX,amagi.tv,Gooodies-Proxy
+  - DOMAIN-SUFFIX,cbsnews.com,Gooodies-Proxy
+  - DOMAIN-SUFFIX,fast.nbcuni.com,Gooodies-Proxy
+  - DOMAIN-SUFFIX,thehlive.com,Gooodies-Proxy
+  - DOMAIN-SUFFIX,ftven.fr,Gooodies-Proxy
+  - DOMAIN-SUFFIX,franceinfo.fr,Gooodies-Proxy
+  - DOMAIN-SUFFIX,sky.com,Gooodies-Proxy
+  - DOMAIN-SUFFIX,tvb.com,Gooodies-Proxy
+  - DOMAIN-SUFFIX,i9.ee,Gooodies-Proxy
+  - DOMAIN,prd-vcache.edge-global.akamai.tvb.com,Gooodies-Proxy
+  - DOMAIN,vs-hls-push-ww-live.akamaized.net,Gooodies-Proxy
+  - DOMAIN,66e4bbba.wurl.com,Gooodies-Proxy
+  - DOMAIN,d2e1asnsl7br7b.cloudfront.net,Gooodies-Proxy
+  - DOMAIN,n24-cdn-live-ybc.ntv.co.jp,Gooodies-Proxy
+  - DOMAIN,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com,Gooodies-Proxy
+  - DOMAIN,freqsyndlin.redbull.com,Gooodies-Proxy
+  - DOMAIN,cbsn-us.cbsnstream.cbsnews.com,Gooodies-Proxy
+  - DOMAIN,live-hls-web-aje-gcp.thehlive.com,Gooodies-Proxy
+  - DOMAIN-SUFFIX,cctv.cn,DIRECT
+  - DOMAIN-SUFFIX,cctv.com,DIRECT
+  - DOMAIN-SUFFIX,cntv.cn,DIRECT
+  - DOMAIN-SUFFIX,cntv.com,DIRECT
+  - DOMAIN-SUFFIX,citvc.com,DIRECT
+  - DOMAIN-SUFFIX,yangshipin.cn,DIRECT
